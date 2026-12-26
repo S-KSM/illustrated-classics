@@ -754,9 +754,8 @@ html[data-mode="astro-nomad"] .chapter-jump a:hover {
     border-color: var(--anom-coral);
 }
 
-/* ---- Paywall card (inline, not modal) ---- */
-.paywall {
-    display: none;
+/* ---- End-of-preview card ---- */
+.preview-end {
     max-width: 640px;
     margin: 80px auto 40px;
     padding: 48px 40px 40px;
@@ -767,12 +766,11 @@ html[data-mode="astro-nomad"] .chapter-jump a:hover {
     overflow: hidden;
     text-align: center;
 }
-html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
-    display: block;
+html[data-mode="astro-nomad"] .preview-end {
     border-color: var(--anom-coral);
     box-shadow: 0 30px 60px -20px rgba(26, 26, 26, 0.18);
 }
-.paywall-shape {
+.preview-end-shape {
     position: absolute;
     top: -30px;
     right: -30px;
@@ -780,21 +778,13 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     height: 140px;
     opacity: 0.45;
     pointer-events: none;
-    animation: paywallFloat 14s ease-in-out infinite;
+    animation: previewEndFloat 14s ease-in-out infinite;
 }
-@keyframes paywallFloat {
+@keyframes previewEndFloat {
     0%, 100% { transform: translate(0, 0) rotate(0deg); }
     50% { transform: translate(-6px, 8px) rotate(-4deg); }
 }
-.paywall-scribble {
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    color: var(--anom-coral);
-    margin-bottom: 2px;
-    transform: rotate(-1.5deg);
-    display: inline-block;
-}
-.paywall-title {
+.preview-end-title {
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 900;
     font-style: italic;
@@ -806,7 +796,7 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-sub {
+.preview-end-sub {
     font-size: 1.02rem;
     line-height: 1.55;
     color: var(--anom-ink-soft, #5a564e);
@@ -815,7 +805,7 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-cta {
+.preview-end-cta {
     display: inline-block;
     padding: 14px 32px;
     border-radius: 999px;
@@ -829,228 +819,32 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-cta:hover {
+.preview-end-cta:hover {
     background: var(--anom-text);
     transform: translateY(-1px);
 }
-.paywall-links {
+.preview-end-links {
     margin-top: 18px;
     font-size: 0.92rem;
     color: var(--anom-ink-soft, #5a564e);
     position: relative;
     z-index: 1;
 }
-.paywall-links a {
+.preview-end-links a {
     color: var(--anom-text);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--anom-border);
     transition: text-decoration-color 0.2s;
 }
-.paywall-links a:hover {
+.preview-end-links a:hover {
     text-decoration-color: var(--anom-coral);
-}
-.paywall-dot {
-    margin: 0 10px;
-    color: var(--anom-muted);
-}
-.paywall-trust {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px dashed var(--anom-border);
-    font-size: 0.82rem;
-    color: var(--anom-muted);
-    letter-spacing: 0.02em;
-    position: relative;
-    z-index: 1;
-}
-
-/* Locked chapter placeholder — body text is absent from HTML until signed URL fetched */
-.chapter-locked {
-    min-height: 180px;
-    border: 1px dashed var(--anom-muted);
-    border-radius: 14px;
-    padding: 30px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 18px 0;
-    opacity: 0.75;
-}
-.chapter-locked-hint {
-    font-size: 0.95rem;
-    color: var(--anom-muted);
-    margin: 0;
-    font-style: italic;
-}
-.chapter-locked[data-loading="1"] .chapter-locked-hint::after {
-    content: " · loading…";
 }
 
 @media (max-width: 640px) {
-    .paywall { padding: 36px 24px 30px; margin: 60px auto 30px; }
-    .paywall-shape { width: 100px; height: 100px; }
+    .preview-end { padding: 36px 24px 30px; margin: 60px auto 30px; }
+    .preview-end-shape { width: 100px; height: 100px; }
 }
-
-
-/* ---- Topbar auth slot ---- */
-.topbar-auth-slot { display: inline-flex; align-items: center; }
-.auth-btn {
-    font: inherit;
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-    max-width: 220px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.auth-btn:hover { border-color: var(--text); }
-html[data-mode="astro-nomad"] .auth-btn[data-action="signin"] {
-    background: var(--anom-coral);
-    color: #fff;
-    border-color: var(--anom-coral);
-}
-html[data-mode="astro-nomad"] .auth-btn[data-action="signin"]:hover {
-    background: var(--anom-text);
-    border-color: var(--anom-text);
-}
-
-/* ---- Account menu dropdown ---- */
-.auth-menu { position: relative; display: inline-flex; }
-.auth-menu-pop {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 180px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 20px 40px -20px rgba(26, 26, 26, 0.28);
-    padding: 6px;
-    display: none;
-    z-index: 200;
-}
-.auth-menu[data-open="1"] .auth-menu-pop { display: block; }
-.auth-menu-item {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 9px 14px;
-    font: inherit;
-    font-size: 0.85rem;
-    color: var(--text);
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.auth-menu-item:hover { background: rgba(26, 26, 26, 0.06); }
-html[data-mode="astro-nomad"] .auth-menu-item:hover { background: rgba(231, 111, 81, 0.1); color: var(--anom-coral); }
-
-/* ---- Sign-in modal ---- */
-.signin-modal {
-    position: fixed; inset: 0; z-index: 300;
-    display: none;
-    align-items: center; justify-content: center;
-    padding: 24px;
-}
-.signin-modal.open { display: flex; }
-.signin-backdrop {
-    position: absolute; inset: 0;
-    background: rgba(26, 26, 26, 0.45);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-.signin-card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 40px 36px 32px;
-    box-shadow: 0 40px 80px -30px rgba(26, 26, 26, 0.35);
-}
-html[data-mode="astro-nomad"] .signin-card { border: 1.5px solid var(--anom-coral); }
-.signin-close {
-    position: absolute; top: 14px; right: 16px;
-    background: transparent; border: none;
-    font-size: 1.8rem; line-height: 1;
-    color: var(--muted); cursor: pointer;
-    padding: 4px 10px;
-}
-.signin-close:hover { color: var(--text); }
-.signin-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900; font-style: italic;
-    font-size: 2rem; letter-spacing: -0.02em;
-    margin-bottom: 8px;
-    color: var(--text);
-}
-.signin-sub {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-bottom: 24px;
-}
-.signin-label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-}
-#signin-form input[type="email"] {
-    width: 100%;
-    padding: 13px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font: inherit;
-    font-size: 1rem;
-    background: #fdf8ef;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.2s;
-}
-#signin-form input[type="email"]:focus { border-color: var(--text); }
-html[data-mode="astro-nomad"] #signin-form input[type="email"]:focus { border-color: var(--anom-coral); }
-.signin-cta {
-    width: 100%;
-    margin-top: 14px;
-    padding: 13px 16px;
-    border: none;
-    border-radius: 999px;
-    font: inherit;
-    font-weight: 600;
-    font-size: 1rem;
-    color: #fff;
-    background: var(--text);
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
-}
-html[data-mode="astro-nomad"] .signin-cta { background: var(--anom-coral); }
-.signin-cta:hover { transform: translateY(-1px); }
-.signin-cta:disabled { opacity: 0.6; cursor: default; transform: none; }
-.signin-msg {
-    margin-top: 14px;
-    font-size: 0.9rem;
-    color: var(--muted);
-    min-height: 1em;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.25s;
-}
-.signin-msg.show { opacity: 1; }
-html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
 
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22ce75db169a4525ae1cbe0d381c1fa5"}'></script>
@@ -1069,9 +863,6 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <button type="button" data-mode="astro-nomad">Astro-nomad</button>
             <button type="button" data-mode="minimal">Minimal</button>
             <button type="button" data-mode="maximal">Maximal</button>
-        </div>
-        <div class="topbar-auth-slot">
-            <button class="auth-btn" data-action="signin">Sign in</button>
         </div>
     </div>
 </header>
@@ -1123,25 +914,19 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
     <div class="chapter-summary"><p>One cold, frosty morning, a stranger came into the Admiral Benbow inn. He was a pale man from the sea, and he was missing two fingers on one hand. He asked about &quot;his mate Bill,&quot; which was really the captain. The stranger waited and waited, watching the road. When the captain finally came home, he turned white as snow. &quot;Black Dog!&quot; he cried out, looking very scared. The two men sat down to talk, but soon they began to argue loudly. Then there was a big crash and Black Dog ran away over the hill. The captain stumbled back inside and fell down on the floor. He was very sick. Doctor Livesey came and helped him get to bed. The doctor said the captain needed lots of rest to get better. But young Jim had a worried feeling that more trouble was on its way to the little inn by the sea.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-1"><span>Previous</span>Chapter 1</a><a class="next" href="#chapter-3"><span>Next</span>Chapter 3</a></nav>
 </section>
-<section class="paywall" aria-label="Subscribe to keep reading">
-    <svg class="paywall-shape" viewBox="0 0 100 100" aria-hidden="true">
+
+<section class="preview-end" aria-label="End of the free preview">
+    <svg class="preview-end-shape" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M50 10 L61 39 L92 39 L67 57 L77 86 L50 68 L23 86 L33 57 L8 39 L39 39 Z" fill="#ffd43b"/>
     </svg>
-    <div class="paywall-inner">
-        <div class="paywall-scribble">or a year for $44.99 (save ~25%)</div>
-        <h2 class="paywall-title">The rest is waiting.</h2>
-        <p class="paywall-sub">58 illustrated classics. Cinematic, anime, and kids editions. $4.99 a month — about the price of a coffee.</p>
-        <button type="button" class="paywall-cta" data-action="subscribe">Start reading — $4.99/mo</button>
-        <div class="paywall-links">
-            <a href="#" data-action="gift">Gift it instead</a>
-            <span class="paywall-dot">·</span>
-            <a href="../index.html" data-action="anchors">Try 3 free books</a>
-        </div>
-        <div class="paywall-trust">Cancel anytime · Works on any device · No ads, ever.</div>
+    <div class="preview-end-inner">
+        <h2 class="preview-end-title">That's the free preview.</h2>
+        <p class="preview-end-sub">Pictures from the remaining chapters are below.</p>
+        <a class="preview-end-cta" href="../../kids.html">Browse all books</a>
     </div>
 </section>
 
-<section class="chapter" id="chapter-3" data-num="3" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-3" data-num="3" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_3.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_3.webp" alt="A Dying Man&#x27;s Desperate Warning illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">03</div>
@@ -1150,10 +935,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Dying Man&#x27;s Desperate Warning</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="3" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-2"><span>Previous</span>Chapter 2</a><a class="next" href="#chapter-4"><span>Next</span>Chapter 4</a></nav>
 </section>
-<section class="chapter" id="chapter-4" data-num="4" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-4" data-num="4" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_4.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_4.webp" alt="A Mother&#x27;s Courage and the Dead Man&#x27;s Key illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">04</div>
@@ -1162,10 +946,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Mother&#x27;s Courage and the Dead Man&#x27;s Key</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="4" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-3"><span>Previous</span>Chapter 3</a><a class="next" href="#chapter-5"><span>Next</span>Chapter 5</a></nav>
 </section>
-<section class="chapter" id="chapter-5" data-num="5" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-5" data-num="5" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_5.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_5.webp" alt="The Blind Beggar&#x27;s Desperate Rage illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">05</div>
@@ -1174,10 +957,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Blind Beggar&#x27;s Desperate Rage</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="5" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-4"><span>Previous</span>Chapter 4</a><a class="next" href="#chapter-6"><span>Next</span>Chapter 6</a></nav>
 </section>
-<section class="chapter" id="chapter-6" data-num="6" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-6" data-num="6" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_6.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_6.webp" alt="The Oilskin Packet Reveals Its Secrets illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">06</div>
@@ -1186,10 +968,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Oilskin Packet Reveals Its Secrets</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="6" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-5"><span>Previous</span>Chapter 5</a><a class="next" href="#chapter-7"><span>Next</span>Chapter 7</a></nav>
 </section>
-<section class="chapter" id="chapter-7" data-num="7" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-7" data-num="7" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_7.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_7.webp" alt="A Crew of Old Salts Assembled illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">07</div>
@@ -1198,10 +979,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Crew of Old Salts Assembled</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="7" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-6"><span>Previous</span>Chapter 6</a><a class="next" href="#chapter-8"><span>Next</span>Chapter 8</a></nav>
 </section>
-<section class="chapter" id="chapter-8" data-num="8" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-8" data-num="8" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_8.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_8.webp" alt="Black Dog Appears and Disappears illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">08</div>
@@ -1210,10 +990,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Black Dog Appears and Disappears</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="8" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-7"><span>Previous</span>Chapter 7</a><a class="next" href="#chapter-9"><span>Next</span>Chapter 9</a></nav>
 </section>
-<section class="chapter" id="chapter-9" data-num="9" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-9" data-num="9" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_9.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_9.webp" alt="A Captain&#x27;s Warning illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">09</div>
@@ -1222,10 +1001,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Captain&#x27;s Warning</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="9" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-8"><span>Previous</span>Chapter 8</a><a class="next" href="#chapter-10"><span>Next</span>Chapter 10</a></nav>
 </section>
-<section class="chapter" id="chapter-10" data-num="10" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-10" data-num="10" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_10.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_10.webp" alt="Setting Sail with Silver&#x27;s Song illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">10</div>
@@ -1234,10 +1012,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Setting Sail with Silver&#x27;s Song</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="10" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-9"><span>Previous</span>Chapter 9</a><a class="next" href="#chapter-11"><span>Next</span>Chapter 11</a></nav>
 </section>
-<section class="chapter" id="chapter-11" data-num="11" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-11" data-num="11" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_11.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_11.webp" alt="Silver&#x27;s Dark Confession in the Hold illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">11</div>
@@ -1246,10 +1023,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Silver&#x27;s Dark Confession in the Hold</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="11" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-10"><span>Previous</span>Chapter 10</a><a class="next" href="#chapter-12"><span>Next</span>Chapter 12</a></nav>
 </section>
-<section class="chapter" id="chapter-12" data-num="12" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-12" data-num="12" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_12.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_12.webp" alt="Land Ho, Secrets Below illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">12</div>
@@ -1258,10 +1034,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Land Ho, Secrets Below</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="12" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-11"><span>Previous</span>Chapter 11</a><a class="next" href="#chapter-13"><span>Next</span>Chapter 13</a></nav>
 </section>
-<section class="chapter" id="chapter-13" data-num="13" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-13" data-num="13" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_13.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_13.webp" alt="A Grim Arrival at Treasure Island illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">13</div>
@@ -1270,10 +1045,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Grim Arrival at Treasure Island</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="13" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-12"><span>Previous</span>Chapter 12</a><a class="next" href="#chapter-14"><span>Next</span>Chapter 14</a></nav>
 </section>
-<section class="chapter" id="chapter-14" data-num="14" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-14" data-num="14" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_14.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_14.webp" alt="A Death Cry in the Marsh illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">14</div>
@@ -1282,10 +1056,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Death Cry in the Marsh</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="14" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-13"><span>Previous</span>Chapter 13</a><a class="next" href="#chapter-15"><span>Next</span>Chapter 15</a></nav>
 </section>
-<section class="chapter" id="chapter-15" data-num="15" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-15" data-num="15" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_15.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_15.webp" alt="Ben Gunn&#x27;s Lonely Island Refuge illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">15</div>
@@ -1294,10 +1067,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Ben Gunn&#x27;s Lonely Island Refuge</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="15" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-14"><span>Previous</span>Chapter 14</a><a class="next" href="#chapter-16"><span>Next</span>Chapter 16</a></nav>
 </section>
-<section class="chapter" id="chapter-16" data-num="16" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-16" data-num="16" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_16.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_16.webp" alt="The Stockade and the Death Cry illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">16</div>
@@ -1306,10 +1078,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Stockade and the Death Cry</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="16" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-15"><span>Previous</span>Chapter 15</a><a class="next" href="#chapter-17"><span>Next</span>Chapter 17</a></nav>
 </section>
-<section class="chapter" id="chapter-17" data-num="17" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-17" data-num="17" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_17.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_17.webp" alt="Desperate Crossing Under Enemy Fire illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">17</div>
@@ -1318,10 +1089,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Desperate Crossing Under Enemy Fire</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="17" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-16"><span>Previous</span>Chapter 16</a><a class="next" href="#chapter-18"><span>Next</span>Chapter 18</a></nav>
 </section>
-<section class="chapter" id="chapter-18" data-num="18" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-18" data-num="18" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_18.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_18.webp" alt="The Flag Rises, Redruth Falls illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">18</div>
@@ -1330,10 +1100,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Flag Rises, Redruth Falls</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="18" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-17"><span>Previous</span>Chapter 17</a><a class="next" href="#chapter-19"><span>Next</span>Chapter 19</a></nav>
 </section>
-<section class="chapter" id="chapter-19" data-num="19" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-19" data-num="19" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_19.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_19.webp" alt="Ben Gunn&#x27;s Warning and the Bombardment illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">19</div>
@@ -1342,10 +1111,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Ben Gunn&#x27;s Warning and the Bombardment</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="19" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-18"><span>Previous</span>Chapter 18</a><a class="next" href="#chapter-20"><span>Next</span>Chapter 20</a></nav>
 </section>
-<section class="chapter" id="chapter-20" data-num="20" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-20" data-num="20" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_20.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_20.webp" alt="Silver&#x27;s Parley at the Stockade illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">20</div>
@@ -1354,10 +1122,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Silver&#x27;s Parley at the Stockade</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="20" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-19"><span>Previous</span>Chapter 19</a><a class="next" href="#chapter-21"><span>Next</span>Chapter 21</a></nav>
 </section>
-<section class="chapter" id="chapter-21" data-num="21" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-21" data-num="21" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_21.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_21.webp" alt="The Stockade Under Siege illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">21</div>
@@ -1366,10 +1133,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Stockade Under Siege</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="21" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-20"><span>Previous</span>Chapter 20</a><a class="next" href="#chapter-22"><span>Next</span>Chapter 22</a></nav>
 </section>
-<section class="chapter" id="chapter-22" data-num="22" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-22" data-num="22" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_22.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_22.webp" alt="A Reckless Escape Into the Woods illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">22</div>
@@ -1378,10 +1144,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Reckless Escape Into the Woods</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="22" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-21"><span>Previous</span>Chapter 21</a><a class="next" href="#chapter-23"><span>Next</span>Chapter 23</a></nav>
 </section>
-<section class="chapter" id="chapter-23" data-num="23" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-23" data-num="23" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_23.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_23.webp" alt="A Coracle&#x27;s Wild Drift to the Ship illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">23</div>
@@ -1390,10 +1155,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Coracle&#x27;s Wild Drift to the Ship</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="23" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-22"><span>Previous</span>Chapter 22</a><a class="next" href="#chapter-24"><span>Next</span>Chapter 24</a></nav>
 </section>
-<section class="chapter" id="chapter-24" data-num="24" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-24" data-num="24" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_24.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_24.webp" alt="Adrift Among Waves and Sea Lions illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">24</div>
@@ -1402,10 +1166,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Adrift Among Waves and Sea Lions</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="24" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-23"><span>Previous</span>Chapter 23</a><a class="next" href="#chapter-25"><span>Next</span>Chapter 25</a></nav>
 </section>
-<section class="chapter" id="chapter-25" data-num="25" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-25" data-num="25" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_25.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_25.webp" alt="Blood and Brandy on the Hispaniola illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">25</div>
@@ -1414,10 +1177,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Blood and Brandy on the Hispaniola</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="25" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-24"><span>Previous</span>Chapter 24</a><a class="next" href="#chapter-26"><span>Next</span>Chapter 26</a></nav>
 </section>
-<section class="chapter" id="chapter-26" data-num="26" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-26" data-num="26" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_26.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_26.webp" alt="A Deadly Game of Wits illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">26</div>
@@ -1426,10 +1188,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Deadly Game of Wits</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="26" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-25"><span>Previous</span>Chapter 25</a><a class="next" href="#chapter-27"><span>Next</span>Chapter 27</a></nav>
 </section>
-<section class="chapter" id="chapter-27" data-num="27" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-27" data-num="27" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_27.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_27.webp" alt="Jim&#x27;s Victory at Sea illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">27</div>
@@ -1438,10 +1199,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Jim&#x27;s Victory at Sea</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="27" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-26"><span>Previous</span>Chapter 26</a><a class="next" href="#chapter-28"><span>Next</span>Chapter 28</a></nav>
 </section>
-<section class="chapter" id="chapter-28" data-num="28" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-28" data-num="28" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_28.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_28.webp" alt="Pirates&#x27; Bargain and Silver&#x27;s Offer illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">28</div>
@@ -1450,10 +1210,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Pirates&#x27; Bargain and Silver&#x27;s Offer</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="28" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-27"><span>Previous</span>Chapter 27</a><a class="next" href="#chapter-29"><span>Next</span>Chapter 29</a></nav>
 </section>
-<section class="chapter" id="chapter-29" data-num="29" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-29" data-num="29" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_29.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_29.webp" alt="The Pirates&#x27; Mutiny Fails illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">29</div>
@@ -1462,10 +1221,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Pirates&#x27; Mutiny Fails</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="29" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-28"><span>Previous</span>Chapter 28</a><a class="next" href="#chapter-30"><span>Next</span>Chapter 30</a></nav>
 </section>
-<section class="chapter" id="chapter-30" data-num="30" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-30" data-num="30" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_30.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_30.webp" alt="The Doctor&#x27;s Dangerous Visit illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">30</div>
@@ -1474,10 +1232,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Doctor&#x27;s Dangerous Visit</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="30" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-29"><span>Previous</span>Chapter 29</a><a class="next" href="#chapter-31"><span>Next</span>Chapter 31</a></nav>
 </section>
-<section class="chapter" id="chapter-31" data-num="31" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-31" data-num="31" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_31.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_31.webp" alt="The Uneasy Alliance Seeks Flint&#x27;s Gold illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">31</div>
@@ -1486,10 +1243,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">The Uneasy Alliance Seeks Flint&#x27;s Gold</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="31" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-30"><span>Previous</span>Chapter 30</a><a class="next" href="#chapter-32"><span>Next</span>Chapter 32</a></nav>
 </section>
-<section class="chapter" id="chapter-32" data-num="32" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-32" data-num="32" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_32.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_32.webp" alt="Flint&#x27;s Ghost Haunts the Hunt illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">32</div>
@@ -1498,10 +1254,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Flint&#x27;s Ghost Haunts the Hunt</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="32" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-31"><span>Previous</span>Chapter 31</a><a class="next" href="#chapter-33"><span>Next</span>Chapter 33</a></nav>
 </section>
-<section class="chapter" id="chapter-33" data-num="33" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-33" data-num="33" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_33.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_33.webp" alt="Ben Gunn&#x27;s Secret Revealed illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">33</div>
@@ -1510,10 +1265,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Ben Gunn&#x27;s Secret Revealed</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="33" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-32"><span>Previous</span>Chapter 32</a><a class="next" href="#chapter-34"><span>Next</span>Chapter 34</a></nav>
 </section>
-<section class="chapter" id="chapter-34" data-num="34" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-34" data-num="34" data-free="false">
     <figure class="chapter-figure" data-full="../../treasure_island/images_anime/chapter_34.webp"><img class="chapter-image" src="../../treasure_island/images_anime/chapter_34.webp" alt="Gold, Farewell, and Marooned Mutineers illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">34</div>
@@ -1522,7 +1276,6 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Gold, Farewell, and Marooned Mutineers</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="treasure_island" data-n="34" data-audience="kids"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-33"><span>Previous</span>Chapter 33</a><span></span></nav>
 </section>
 <img class="back-cover" src="../../treasure_island/images_anime/back_cover.webp" alt="Back cover">
@@ -1686,280 +1439,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<script>
-(function(){
-    try {
-        var q = new URLSearchParams(location.search);
-        if (q.get('paywall') === '1') document.body.setAttribute('data-paywall', 'show');
-    } catch (e) {}
-})();
-</script>
 
-<div id="signin-modal" class="signin-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="signin-backdrop" data-action="signin-close"></div>
-    <div class="signin-card" role="document">
-        <button class="signin-close" data-action="signin-close" aria-label="Close">×</button>
-        <h2 class="signin-title">Welcome in.</h2>
-        <p class="signin-sub">We'll email you a magic link — no password needed.</p>
-        <form id="signin-form" autocomplete="on">
-            <label class="signin-label" for="signin-email">Email</label>
-            <input id="signin-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-            <button type="submit" class="signin-cta">Send me a link</button>
-        </form>
-        <p class="signin-msg" role="status" aria-live="polite"></p>
-    </div>
-</div>
-
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-const SB_URL = 'https://pwaprvmsmcvwzxqhjhpm.supabase.co';
-const SB_ANON = 'sb_publishable_LwE5Ct1OZX-Stvw-K8Y7LA_gFVdnroG';
-const API = 'https://api.ai-may-i.com';
-
-const supabase = createClient(SB_URL, SB_ANON, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
-});
-
-async function apiMe(token) {
-    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
-    try {
-        const r = await fetch(API + '/me', { headers });
-        if (!r.ok) return null;
-        return await r.json();
-    } catch (e) { return null; }
-}
-
-async function syncState() {
-    const { data: { session } } = await supabase.auth.getSession();
-    const body = document.body;
-
-    if (!session) {
-        body.setAttribute('data-auth', 'out');
-        body.setAttribute('data-entitled', '0');
-        updateTopbar(null);
-        updatePaywall(false);
-        return;
-    }
-
-    body.setAttribute('data-auth', 'in');
-    const me = await apiMe(session.access_token);
-    const entitled = !!(me && me.entitled);
-    body.setAttribute('data-entitled', entitled ? '1' : '0');
-    updateTopbar(me || { authenticated: true, user: { email: session.user.email } }, entitled);
-    updatePaywall(entitled);
-    if (entitled) unlockChapters(session.access_token);
-}
-
-const _loadedChapters = new Set();
-
-async function unlockChapters(token) {
-    const locked = document.querySelectorAll('[data-locked="1"]');
-    for (const el of locked) {
-        const slug = el.dataset.slug;
-        const n = el.dataset.n;
-        const audience = el.dataset.audience || 'adult';
-        const k = audience + '/' + slug + '/' + n;
-        if (_loadedChapters.has(k)) continue;
-        _loadedChapters.add(k);
-        el.setAttribute('data-loading', '1');
-        try {
-            const r = await fetch(API + '/classics/chapter/' + audience + '/' + slug + '/' + n, {
-                headers: { 'Authorization': 'Bearer ' + token }
-            });
-            if (!r.ok) throw new Error('gate ' + r.status);
-            const { url } = await r.json();
-            const cr = await fetch(url);
-            if (!cr.ok) throw new Error('fetch ' + cr.status);
-            const data = await cr.json();
-            el.innerHTML = data.body_html || '';
-            el.classList.remove('chapter-locked');
-            el.removeAttribute('data-locked');
-            el.removeAttribute('data-loading');
-        } catch (e) {
-            el.removeAttribute('data-loading');
-            const hint = el.querySelector('.chapter-locked-hint');
-            if (hint) hint.textContent = 'Could not load chapter. Refresh to retry.';
-        }
-    }
-}
-
-function updatePaywall(entitled) {
-    const body = document.body;
-    const hasLocked = !!document.querySelector('.chapter[data-free="false"]');
-    if (entitled || !hasLocked) {
-        if (body.getAttribute('data-paywall') === 'show') body.removeAttribute('data-paywall');
-    } else {
-        body.setAttribute('data-paywall', 'show');
-    }
-}
-
-function updateTopbar(me, entitled) {
-    const slot = document.querySelector('.topbar-auth-slot');
-    if (!slot) return;
-    if (me && me.authenticated) {
-        const name = (me.user && me.user.email) || 'Account';
-        const billing = entitled
-            ? '<button type="button" class="auth-menu-item" data-action="portal">Manage billing</button>'
-            : '';
-        slot.innerHTML =
-            '<div class="auth-menu" data-open="0">' +
-                '<button class="auth-btn" data-action="account-toggle" aria-haspopup="true" aria-expanded="false" title="Account">' + name + '</button>' +
-                '<div class="auth-menu-pop" role="menu">' +
-                    billing +
-                    '<button type="button" class="auth-menu-item" data-action="signout">Sign out</button>' +
-                '</div>' +
-            '</div>';
-    } else {
-        slot.innerHTML = '<button class="auth-btn" data-action="signin">Sign in</button>';
-    }
-}
-
-function closeAuthMenu() {
-    const m = document.querySelector('.auth-menu');
-    if (!m) return;
-    m.setAttribute('data-open', '0');
-    const btn = m.querySelector('[data-action="account-toggle"]');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-}
-
-async function openBillingPortal() {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) return;
-    try {
-        const r = await fetch(API + '/stripe/portal', {
-            method: 'POST',
-            headers: { 'Authorization': 'Bearer ' + session.access_token }
-        });
-        if (!r.ok) { alert('Could not open billing portal.'); return; }
-        const data = await r.json();
-        location.href = data.url;
-    } catch (e) {
-        alert('Billing portal error: ' + e.message);
-    }
-}
-
-function openSignIn() {
-    const m = document.getElementById('signin-modal');
-    if (!m) return;
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
-    const input = document.getElementById('signin-email');
-    if (input) setTimeout(() => input.focus(), 50);
-}
-function closeSignIn() {
-    const m = document.getElementById('signin-modal');
-    if (!m) return;
-    m.classList.remove('open');
-    m.setAttribute('aria-hidden', 'true');
-    const msg = m.querySelector('.signin-msg');
-    if (msg) msg.classList.remove('show');
-    const f = document.getElementById('signin-form');
-    if (f) f.reset();
-}
-
-document.addEventListener('click', async (e) => {
-    const el = e.target.closest && e.target.closest('[data-action]');
-    if (!el) return;
-    const action = el.dataset.action;
-
-    if (action === 'signin') { e.preventDefault(); openSignIn(); }
-    else if (action === 'signin-close') { closeSignIn(); }
-    else if (action === 'subscribe') {
-        e.preventDefault();
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) { openSignIn(); return; }
-        await startCheckout(session.access_token, 'monthly');
-    }
-    else if (action === 'account-toggle') {
-        e.preventDefault();
-        e.stopPropagation();
-        const menu = el.closest('.auth-menu');
-        if (!menu) return;
-        const open = menu.getAttribute('data-open') === '1';
-        menu.setAttribute('data-open', open ? '0' : '1');
-        el.setAttribute('aria-expanded', open ? 'false' : 'true');
-    }
-    else if (action === 'portal') {
-        e.preventDefault();
-        closeAuthMenu();
-        await openBillingPortal();
-    }
-    else if (action === 'signout') {
-        e.preventDefault();
-        closeAuthMenu();
-        await supabase.auth.signOut();
-        location.reload();
-    }
-});
-
-document.addEventListener('click', (e) => {
-    const menu = document.querySelector('.auth-menu');
-    if (!menu || menu.getAttribute('data-open') !== '1') return;
-    if (!menu.contains(e.target)) closeAuthMenu();
-});
-
-const form = document.getElementById('signin-form');
-if (form) {
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = form.email.value.trim();
-        const btn = form.querySelector('.signin-cta');
-        const msg = document.querySelector('.signin-msg');
-        if (!email) return;
-        btn.disabled = true;
-        btn.textContent = 'Sending…';
-        const base = location.pathname.startsWith('/classics/') ? '/classics/' : '/';
-        try { localStorage.setItem('post_auth_return', location.pathname + location.search); } catch (e) {}
-        const { error } = await supabase.auth.signInWithOtp({
-            email,
-            options: { emailRedirectTo: location.origin + base + 'auth/callback.html' }
-        });
-        btn.disabled = false;
-        btn.textContent = 'Send me a link';
-        if (error) {
-            msg.textContent = 'Could not send link. Try again?';
-        } else {
-            msg.textContent = 'Check your inbox for a magic link.';
-            form.reset();
-        }
-        msg.classList.add('show');
-    });
-}
-
-async function startCheckout(token, plan) {
-    try {
-        const r = await fetch(API + '/stripe/checkout', {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + token,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ plan })
-        });
-        if (!r.ok) {
-            const err = await r.text();
-            alert('Checkout failed: ' + err);
-            return;
-        }
-        const data = await r.json();
-        location.href = data.url;
-    } catch (e) {
-        alert('Checkout error: ' + e.message);
-    }
-}
-
-let _syncing = false;
-async function safeSyncState() {
-    if (_syncing) return;
-    _syncing = true;
-    try { await syncState(); } finally { _syncing = false; }
-}
-supabase.auth.onAuthStateChange(() => { safeSyncState(); });
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSignIn();
-});
-</script>
 </body>
 </html>

@@ -754,9 +754,8 @@ html[data-mode="astro-nomad"] .chapter-jump a:hover {
     border-color: var(--anom-coral);
 }
 
-/* ---- Paywall card (inline, not modal) ---- */
-.paywall {
-    display: none;
+/* ---- End-of-preview card ---- */
+.preview-end {
     max-width: 640px;
     margin: 80px auto 40px;
     padding: 48px 40px 40px;
@@ -767,12 +766,11 @@ html[data-mode="astro-nomad"] .chapter-jump a:hover {
     overflow: hidden;
     text-align: center;
 }
-html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
-    display: block;
+html[data-mode="astro-nomad"] .preview-end {
     border-color: var(--anom-coral);
     box-shadow: 0 30px 60px -20px rgba(26, 26, 26, 0.18);
 }
-.paywall-shape {
+.preview-end-shape {
     position: absolute;
     top: -30px;
     right: -30px;
@@ -780,21 +778,13 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     height: 140px;
     opacity: 0.45;
     pointer-events: none;
-    animation: paywallFloat 14s ease-in-out infinite;
+    animation: previewEndFloat 14s ease-in-out infinite;
 }
-@keyframes paywallFloat {
+@keyframes previewEndFloat {
     0%, 100% { transform: translate(0, 0) rotate(0deg); }
     50% { transform: translate(-6px, 8px) rotate(-4deg); }
 }
-.paywall-scribble {
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    color: var(--anom-coral);
-    margin-bottom: 2px;
-    transform: rotate(-1.5deg);
-    display: inline-block;
-}
-.paywall-title {
+.preview-end-title {
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 900;
     font-style: italic;
@@ -806,7 +796,7 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-sub {
+.preview-end-sub {
     font-size: 1.02rem;
     line-height: 1.55;
     color: var(--anom-ink-soft, #5a564e);
@@ -815,7 +805,7 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-cta {
+.preview-end-cta {
     display: inline-block;
     padding: 14px 32px;
     border-radius: 999px;
@@ -829,228 +819,32 @@ html[data-mode="astro-nomad"] body[data-paywall="show"] .paywall {
     position: relative;
     z-index: 1;
 }
-.paywall-cta:hover {
+.preview-end-cta:hover {
     background: var(--anom-text);
     transform: translateY(-1px);
 }
-.paywall-links {
+.preview-end-links {
     margin-top: 18px;
     font-size: 0.92rem;
     color: var(--anom-ink-soft, #5a564e);
     position: relative;
     z-index: 1;
 }
-.paywall-links a {
+.preview-end-links a {
     color: var(--anom-text);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--anom-border);
     transition: text-decoration-color 0.2s;
 }
-.paywall-links a:hover {
+.preview-end-links a:hover {
     text-decoration-color: var(--anom-coral);
-}
-.paywall-dot {
-    margin: 0 10px;
-    color: var(--anom-muted);
-}
-.paywall-trust {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px dashed var(--anom-border);
-    font-size: 0.82rem;
-    color: var(--anom-muted);
-    letter-spacing: 0.02em;
-    position: relative;
-    z-index: 1;
-}
-
-/* Locked chapter placeholder — body text is absent from HTML until signed URL fetched */
-.chapter-locked {
-    min-height: 180px;
-    border: 1px dashed var(--anom-muted);
-    border-radius: 14px;
-    padding: 30px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 18px 0;
-    opacity: 0.75;
-}
-.chapter-locked-hint {
-    font-size: 0.95rem;
-    color: var(--anom-muted);
-    margin: 0;
-    font-style: italic;
-}
-.chapter-locked[data-loading="1"] .chapter-locked-hint::after {
-    content: " · loading…";
 }
 
 @media (max-width: 640px) {
-    .paywall { padding: 36px 24px 30px; margin: 60px auto 30px; }
-    .paywall-shape { width: 100px; height: 100px; }
+    .preview-end { padding: 36px 24px 30px; margin: 60px auto 30px; }
+    .preview-end-shape { width: 100px; height: 100px; }
 }
-
-
-/* ---- Topbar auth slot ---- */
-.topbar-auth-slot { display: inline-flex; align-items: center; }
-.auth-btn {
-    font: inherit;
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-    max-width: 220px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.auth-btn:hover { border-color: var(--text); }
-html[data-mode="astro-nomad"] .auth-btn[data-action="signin"] {
-    background: var(--anom-coral);
-    color: #fff;
-    border-color: var(--anom-coral);
-}
-html[data-mode="astro-nomad"] .auth-btn[data-action="signin"]:hover {
-    background: var(--anom-text);
-    border-color: var(--anom-text);
-}
-
-/* ---- Account menu dropdown ---- */
-.auth-menu { position: relative; display: inline-flex; }
-.auth-menu-pop {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 180px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 20px 40px -20px rgba(26, 26, 26, 0.28);
-    padding: 6px;
-    display: none;
-    z-index: 200;
-}
-.auth-menu[data-open="1"] .auth-menu-pop { display: block; }
-.auth-menu-item {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 9px 14px;
-    font: inherit;
-    font-size: 0.85rem;
-    color: var(--text);
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.auth-menu-item:hover { background: rgba(26, 26, 26, 0.06); }
-html[data-mode="astro-nomad"] .auth-menu-item:hover { background: rgba(231, 111, 81, 0.1); color: var(--anom-coral); }
-
-/* ---- Sign-in modal ---- */
-.signin-modal {
-    position: fixed; inset: 0; z-index: 300;
-    display: none;
-    align-items: center; justify-content: center;
-    padding: 24px;
-}
-.signin-modal.open { display: flex; }
-.signin-backdrop {
-    position: absolute; inset: 0;
-    background: rgba(26, 26, 26, 0.45);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-.signin-card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 40px 36px 32px;
-    box-shadow: 0 40px 80px -30px rgba(26, 26, 26, 0.35);
-}
-html[data-mode="astro-nomad"] .signin-card { border: 1.5px solid var(--anom-coral); }
-.signin-close {
-    position: absolute; top: 14px; right: 16px;
-    background: transparent; border: none;
-    font-size: 1.8rem; line-height: 1;
-    color: var(--muted); cursor: pointer;
-    padding: 4px 10px;
-}
-.signin-close:hover { color: var(--text); }
-.signin-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900; font-style: italic;
-    font-size: 2rem; letter-spacing: -0.02em;
-    margin-bottom: 8px;
-    color: var(--text);
-}
-.signin-sub {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-bottom: 24px;
-}
-.signin-label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-}
-#signin-form input[type="email"] {
-    width: 100%;
-    padding: 13px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font: inherit;
-    font-size: 1rem;
-    background: #fdf8ef;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.2s;
-}
-#signin-form input[type="email"]:focus { border-color: var(--text); }
-html[data-mode="astro-nomad"] #signin-form input[type="email"]:focus { border-color: var(--anom-coral); }
-.signin-cta {
-    width: 100%;
-    margin-top: 14px;
-    padding: 13px 16px;
-    border: none;
-    border-radius: 999px;
-    font: inherit;
-    font-weight: 600;
-    font-size: 1rem;
-    color: #fff;
-    background: var(--text);
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
-}
-html[data-mode="astro-nomad"] .signin-cta { background: var(--anom-coral); }
-.signin-cta:hover { transform: translateY(-1px); }
-.signin-cta:disabled { opacity: 0.6; cursor: default; transform: none; }
-.signin-msg {
-    margin-top: 14px;
-    font-size: 0.9rem;
-    color: var(--muted);
-    min-height: 1em;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.25s;
-}
-.signin-msg.show { opacity: 1; }
-html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
 
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22ce75db169a4525ae1cbe0d381c1fa5"}'></script>
@@ -1072,9 +866,6 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <button type="button" data-mode="astro-nomad">Astro-nomad</button>
             <button type="button" data-mode="minimal">Minimal</button>
             <button type="button" data-mode="maximal">Maximal</button>
-        </div>
-        <div class="topbar-auth-slot">
-            <button class="auth-btn" data-action="signin">Sign in</button>
         </div>
     </div>
 </header>
@@ -1136,25 +927,20 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
 <p>So the day closed in warmth and gratitude, the little books on their pillows a reminder that the pilgrimage toward goodness had only just begun.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-1"><span>Previous</span>Chapter 1</a><a class="next" href="#chapter-3"><span>Next</span>Chapter 3</a></nav>
 </section>
-<section class="paywall" aria-label="Subscribe to keep reading">
-    <svg class="paywall-shape" viewBox="0 0 100 100" aria-hidden="true">
+
+<section class="preview-end" aria-label="End of the free preview">
+    <svg class="preview-end-shape" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M50 10 L61 39 L92 39 L67 57 L77 86 L50 68 L23 86 L33 57 L8 39 L39 39 Z" fill="#ffd43b"/>
     </svg>
-    <div class="paywall-inner">
-        <div class="paywall-scribble">or a year for $44.99 (save ~25%)</div>
-        <h2 class="paywall-title">The rest is waiting.</h2>
-        <p class="paywall-sub">58 illustrated classics. Cinematic, anime, and kids editions. $4.99 a month — about the price of a coffee.</p>
-        <button type="button" class="paywall-cta" data-action="subscribe">Start reading — $4.99/mo</button>
-        <div class="paywall-links">
-            <a href="#" data-action="gift">Gift it instead</a>
-            <span class="paywall-dot">·</span>
-            <a href="../index.html" data-action="anchors">Try 3 free books</a>
-        </div>
-        <div class="paywall-trust">Cancel anytime · Works on any device · No ads, ever.</div>
+    <div class="preview-end-inner">
+        <h2 class="preview-end-title">That's the free preview.</h2>
+        <p class="preview-end-sub">The story continues on Kindle, as an illustrated retelling for young readers. Pictures from the remaining chapters are below.</p>
+        <a class="preview-end-cta" href="https://www.amazon.com/s?k=Little+Women+%28Young+Readers+Retelling%2C+Illustrated%29+Chatterley+G.+Poet&amp;i=digital-text" target="_blank" rel="noopener">Find it on Kindle</a>
+        <div class="preview-end-links"><a href="../index.html">Browse all books</a></div>
     </div>
 </section>
 
-<section class="chapter" id="chapter-3" data-num="3" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-3" data-num="3" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_3.webp"><img class="chapter-image" src="images_cinematic/chapter_3.webp" alt="A New Year&#x27;s Eve Invitation illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">03</div>
@@ -1163,10 +949,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A New Year&#x27;s Eve Invitation</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="3" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-2"><span>Previous</span>Chapter 2</a><a class="next" href="#chapter-4"><span>Next</span>Chapter 4</a></nav>
 </section>
-<section class="chapter" id="chapter-4" data-num="4" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-4" data-num="4" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_4.webp"><img class="chapter-image" src="images_cinematic/chapter_4.webp" alt="Shouldering the Daily Burdens illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">04</div>
@@ -1175,10 +960,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Shouldering the Daily Burdens</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="4" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-3"><span>Previous</span>Chapter 3</a><a class="next" href="#chapter-5"><span>Next</span>Chapter 5</a></nav>
 </section>
-<section class="chapter" id="chapter-5" data-num="5" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-5" data-num="5" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_5.webp"><img class="chapter-image" src="images_cinematic/chapter_5.webp" alt="Crossing the Hedge to Friendship illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">05</div>
@@ -1187,10 +971,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Crossing the Hedge to Friendship</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="5" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-4"><span>Previous</span>Chapter 4</a><a class="next" href="#chapter-6"><span>Next</span>Chapter 6</a></nav>
 </section>
-<section class="chapter" id="chapter-6" data-num="6" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-6" data-num="6" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_6.webp"><img class="chapter-image" src="images_cinematic/chapter_6.webp" alt="Beth&#x27;s Courage and the Grand Piano illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">06</div>
@@ -1199,10 +982,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Beth&#x27;s Courage and the Grand Piano</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="6" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-5"><span>Previous</span>Chapter 5</a><a class="next" href="#chapter-7"><span>Next</span>Chapter 7</a></nav>
 </section>
-<section class="chapter" id="chapter-7" data-num="7" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-7" data-num="7" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_7.webp"><img class="chapter-image" src="images_cinematic/chapter_7.webp" alt="Pickled Limes and Schoolroom Justice illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">07</div>
@@ -1211,10 +993,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Pickled Limes and Schoolroom Justice</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="7" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-6"><span>Previous</span>Chapter 6</a><a class="next" href="#chapter-8"><span>Next</span>Chapter 8</a></nav>
 </section>
-<section class="chapter" id="chapter-8" data-num="8" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-8" data-num="8" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_8.webp"><img class="chapter-image" src="images_cinematic/chapter_8.webp" alt="Jo&#x27;s Fury and Amy&#x27;s Revenge illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">08</div>
@@ -1223,10 +1004,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Jo&#x27;s Fury and Amy&#x27;s Revenge</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="8" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-7"><span>Previous</span>Chapter 7</a><a class="next" href="#chapter-9"><span>Next</span>Chapter 9</a></nav>
 </section>
-<section class="chapter" id="chapter-9" data-num="9" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-9" data-num="9" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_9.webp"><img class="chapter-image" src="images_cinematic/chapter_9.webp" alt="Meg&#x27;s Taste of Fashionable Life illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">09</div>
@@ -1235,10 +1015,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Meg&#x27;s Taste of Fashionable Life</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="9" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-8"><span>Previous</span>Chapter 8</a><a class="next" href="#chapter-10"><span>Next</span>Chapter 10</a></nav>
 </section>
-<section class="chapter" id="chapter-10" data-num="10" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-10" data-num="10" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_10.webp"><img class="chapter-image" src="images_cinematic/chapter_10.webp" alt="Sisters, Secrets, and the Pickwick Club illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">10</div>
@@ -1247,10 +1026,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Sisters, Secrets, and the Pickwick Club</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="10" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-9"><span>Previous</span>Chapter 9</a><a class="next" href="#chapter-11"><span>Next</span>Chapter 11</a></nav>
 </section>
-<section class="chapter" id="chapter-11" data-num="11" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-11" data-num="11" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_11.webp"><img class="chapter-image" src="images_cinematic/chapter_11.webp" alt="Summer Idleness Teaches Its Lesson illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">11</div>
@@ -1259,10 +1037,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Summer Idleness Teaches Its Lesson</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="11" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-10"><span>Previous</span>Chapter 10</a><a class="next" href="#chapter-12"><span>Next</span>Chapter 12</a></nav>
 </section>
-<section class="chapter" id="chapter-12" data-num="12" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-12" data-num="12" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_12.webp"><img class="chapter-image" src="images_cinematic/chapter_12.webp" alt="Summer Picnics and Secret Encouragements illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">12</div>
@@ -1271,10 +1048,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Summer Picnics and Secret Encouragements</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="12" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-11"><span>Previous</span>Chapter 11</a><a class="next" href="#chapter-13"><span>Next</span>Chapter 13</a></nav>
 </section>
-<section class="chapter" id="chapter-13" data-num="13" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-13" data-num="13" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_13.webp"><img class="chapter-image" src="images_cinematic/chapter_13.webp" alt="Dreams and Schemes in the Pines illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">13</div>
@@ -1283,10 +1059,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Dreams and Schemes in the Pines</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="13" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-12"><span>Previous</span>Chapter 12</a><a class="next" href="#chapter-14"><span>Next</span>Chapter 14</a></nav>
 </section>
-<section class="chapter" id="chapter-14" data-num="14" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-14" data-num="14" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_14.webp"><img class="chapter-image" src="images_cinematic/chapter_14.webp" alt="Secrets, Manuscripts, and Friendly Warnings illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">14</div>
@@ -1295,10 +1070,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Secrets, Manuscripts, and Friendly Warnings</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="14" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-13"><span>Previous</span>Chapter 13</a><a class="next" href="#chapter-15"><span>Next</span>Chapter 15</a></nav>
 </section>
-<section class="chapter" id="chapter-15" data-num="15" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-15" data-num="15" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_15.webp"><img class="chapter-image" src="images_cinematic/chapter_15.webp" alt="November&#x27;s Dark Turn illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">15</div>
@@ -1307,10 +1081,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">November&#x27;s Dark Turn</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="15" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-14"><span>Previous</span>Chapter 14</a><a class="next" href="#chapter-16"><span>Next</span>Chapter 16</a></nav>
 </section>
-<section class="chapter" id="chapter-16" data-num="16" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-16" data-num="16" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_16.webp"><img class="chapter-image" src="images_cinematic/chapter_16.webp" alt="A Brave Farewell and Faithful Resolve illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">16</div>
@@ -1319,10 +1092,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A Brave Farewell and Faithful Resolve</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="16" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-15"><span>Previous</span>Chapter 15</a><a class="next" href="#chapter-17"><span>Next</span>Chapter 17</a></nav>
 </section>
-<section class="chapter" id="chapter-17" data-num="17" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-17" data-num="17" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_17.webp"><img class="chapter-image" src="images_cinematic/chapter_17.webp" alt="Beth&#x27;s Quiet Devotion and Heavy Burden illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">17</div>
@@ -1331,10 +1103,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Beth&#x27;s Quiet Devotion and Heavy Burden</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="17" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-16"><span>Previous</span>Chapter 16</a><a class="next" href="#chapter-18"><span>Next</span>Chapter 18</a></nav>
 </section>
-<section class="chapter" id="chapter-18" data-num="18" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-18" data-num="18" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_18.webp"><img class="chapter-image" src="images_cinematic/chapter_18.webp" alt="Beth&#x27;s Fever and a Family&#x27;s Vigil illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">18</div>
@@ -1343,10 +1114,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Beth&#x27;s Fever and a Family&#x27;s Vigil</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="18" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-17"><span>Previous</span>Chapter 17</a><a class="next" href="#chapter-19"><span>Next</span>Chapter 19</a></nav>
 </section>
-<section class="chapter" id="chapter-19" data-num="19" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-19" data-num="19" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_19.webp"><img class="chapter-image" src="images_cinematic/chapter_19.webp" alt="Exile, Duty, and Hidden Treasures illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">19</div>
@@ -1355,10 +1125,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Exile, Duty, and Hidden Treasures</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="19" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-18"><span>Previous</span>Chapter 18</a><a class="next" href="#chapter-20"><span>Next</span>Chapter 20</a></nav>
 </section>
-<section class="chapter" id="chapter-20" data-num="20" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-20" data-num="20" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_20.webp"><img class="chapter-image" src="images_cinematic/chapter_20.webp" alt="Mother&#x27;s Return and Quiet Healing illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">20</div>
@@ -1367,10 +1136,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Mother&#x27;s Return and Quiet Healing</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="20" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-19"><span>Previous</span>Chapter 19</a><a class="next" href="#chapter-21"><span>Next</span>Chapter 21</a></nav>
 </section>
-<section class="chapter" id="chapter-21" data-num="21" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-21" data-num="21" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_21.webp"><img class="chapter-image" src="images_cinematic/chapter_21.webp" alt="Laurie&#x27;s Prank and Its Consequences illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">21</div>
@@ -1379,10 +1147,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Laurie&#x27;s Prank and Its Consequences</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="21" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-20"><span>Previous</span>Chapter 20</a><a class="next" href="#chapter-22"><span>Next</span>Chapter 22</a></nav>
 </section>
-<section class="chapter" id="chapter-22" data-num="22" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-22" data-num="22" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_22.webp"><img class="chapter-image" src="images_cinematic/chapter_22.webp" alt="Recovery, Reunion, and Christmas Joy illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">22</div>
@@ -1391,10 +1158,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Recovery, Reunion, and Christmas Joy</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="22" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-21"><span>Previous</span>Chapter 21</a><a class="next" href="#chapter-23"><span>Next</span>Chapter 23</a></nav>
 </section>
-<section class="chapter" id="chapter-23" data-num="23" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-23" data-num="23" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_23.webp"><img class="chapter-image" src="images_cinematic/chapter_23.webp" alt="Meg&#x27;s Romantic Resolve Tested illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">23</div>
@@ -1403,10 +1169,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Meg&#x27;s Romantic Resolve Tested</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="23" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-22"><span>Previous</span>Chapter 22</a><a class="next" href="#chapter-24"><span>Next</span>Chapter 24</a></nav>
 </section>
-<section class="chapter" id="chapter-24" data-num="24" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-24" data-num="24" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_24.webp"><img class="chapter-image" src="images_cinematic/chapter_24.webp" alt="Peacetime and Preparations for New Beginnings illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">24</div>
@@ -1415,10 +1180,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Peacetime and Preparations for New Beginnings</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="24" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-23"><span>Previous</span>Chapter 23</a><a class="next" href="#chapter-25"><span>Next</span>Chapter 25</a></nav>
 </section>
-<section class="chapter" id="chapter-25" data-num="25" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-25" data-num="25" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_25.webp"><img class="chapter-image" src="images_cinematic/chapter_25.webp" alt="Roses, Love, and New Beginnings illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">25</div>
@@ -1427,10 +1191,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Roses, Love, and New Beginnings</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="25" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-24"><span>Previous</span>Chapter 24</a><a class="next" href="#chapter-26"><span>Next</span>Chapter 26</a></nav>
 </section>
-<section class="chapter" id="chapter-26" data-num="26" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-26" data-num="26" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_26.webp"><img class="chapter-image" src="images_cinematic/chapter_26.webp" alt="Ambition, Talent, and Youthful Experiments illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">26</div>
@@ -1439,10 +1202,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Ambition, Talent, and Youthful Experiments</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="26" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-25"><span>Previous</span>Chapter 25</a><a class="next" href="#chapter-27"><span>Next</span>Chapter 27</a></nav>
 </section>
-<section class="chapter" id="chapter-27" data-num="27" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-27" data-num="27" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_27.webp"><img class="chapter-image" src="images_cinematic/chapter_27.webp" alt="Jo&#x27;s Sensational Literary Ambitions Ignite illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">27</div>
@@ -1451,10 +1213,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Jo&#x27;s Sensational Literary Ambitions Ignite</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="27" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-26"><span>Previous</span>Chapter 26</a><a class="next" href="#chapter-28"><span>Next</span>Chapter 28</a></nav>
 </section>
-<section class="chapter" id="chapter-28" data-num="28" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-28" data-num="28" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_28.webp"><img class="chapter-image" src="images_cinematic/chapter_28.webp" alt="Meg&#x27;s First Lessons in Housekeeping illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">28</div>
@@ -1463,10 +1224,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Meg&#x27;s First Lessons in Housekeeping</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="28" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-27"><span>Previous</span>Chapter 27</a><a class="next" href="#chapter-29"><span>Next</span>Chapter 29</a></nav>
 </section>
-<section class="chapter" id="chapter-29" data-num="29" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-29" data-num="29" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_29.webp"><img class="chapter-image" src="images_cinematic/chapter_29.webp" alt="Jo&#x27;s Reluctant Social Debut illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">29</div>
@@ -1475,10 +1235,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Jo&#x27;s Reluctant Social Debut</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="29" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-28"><span>Previous</span>Chapter 28</a><a class="next" href="#chapter-30"><span>Next</span>Chapter 30</a></nav>
 </section>
-<section class="chapter" id="chapter-30" data-num="30" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-30" data-num="30" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_30.webp"><img class="chapter-image" src="images_cinematic/chapter_30.webp" alt="Amy&#x27;s Fall and Rise at the Fair illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">30</div>
@@ -1487,10 +1246,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Amy&#x27;s Fall and Rise at the Fair</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="30" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-29"><span>Previous</span>Chapter 29</a><a class="next" href="#chapter-31"><span>Next</span>Chapter 31</a></nav>
 </section>
-<section class="chapter" id="chapter-31" data-num="31" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-31" data-num="31" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_31.webp"><img class="chapter-image" src="images_cinematic/chapter_31.webp" alt="Across the Sea to England illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">31</div>
@@ -1499,10 +1257,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Across the Sea to England</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="31" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-30"><span>Previous</span>Chapter 30</a><a class="next" href="#chapter-32"><span>Next</span>Chapter 32</a></nav>
 </section>
-<section class="chapter" id="chapter-32" data-num="32" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-32" data-num="32" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_32.webp"><img class="chapter-image" src="images_cinematic/chapter_32.webp" alt="Beth&#x27;s Secret Heart Revealed illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">32</div>
@@ -1511,10 +1268,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Beth&#x27;s Secret Heart Revealed</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="32" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-31"><span>Previous</span>Chapter 31</a><a class="next" href="#chapter-33"><span>Next</span>Chapter 33</a></nav>
 </section>
-<section class="chapter" id="chapter-33" data-num="33" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-33" data-num="33" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_33.webp"><img class="chapter-image" src="images_cinematic/chapter_33.webp" alt="A New Nest in New York illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">33</div>
@@ -1523,10 +1279,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A New Nest in New York</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="33" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-32"><span>Previous</span>Chapter 32</a><a class="next" href="#chapter-34"><span>Next</span>Chapter 34</a></nav>
 </section>
-<section class="chapter" id="chapter-34" data-num="34" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-34" data-num="34" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_34.webp"><img class="chapter-image" src="images_cinematic/chapter_34.webp" alt="Jo&#x27;s Dangerous Descent Into Sensation Writing illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">34</div>
@@ -1535,10 +1290,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Jo&#x27;s Dangerous Descent Into Sensation Writing</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="34" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-33"><span>Previous</span>Chapter 33</a><a class="next" href="#chapter-35"><span>Next</span>Chapter 35</a></nav>
 </section>
-<section class="chapter" id="chapter-35" data-num="35" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-35" data-num="35" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_35.webp"><img class="chapter-image" src="images_cinematic/chapter_35.webp" alt="Laurie&#x27;s Declaration and Jo&#x27;s Refusal illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">35</div>
@@ -1547,10 +1301,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Laurie&#x27;s Declaration and Jo&#x27;s Refusal</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="35" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-34"><span>Previous</span>Chapter 34</a><a class="next" href="#chapter-36"><span>Next</span>Chapter 36</a></nav>
 </section>
-<section class="chapter" id="chapter-36" data-num="36" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-36" data-num="36" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_36.webp"><img class="chapter-image" src="images_cinematic/chapter_36.webp" alt="Drifting Away by the Sea illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">36</div>
@@ -1559,10 +1312,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Drifting Away by the Sea</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="36" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-35"><span>Previous</span>Chapter 35</a><a class="next" href="#chapter-37"><span>Next</span>Chapter 37</a></nav>
 </section>
-<section class="chapter" id="chapter-37" data-num="37" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-37" data-num="37" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_37.webp"><img class="chapter-image" src="images_cinematic/chapter_37.webp" alt="Amy and Laurie Reunite Abroad illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">37</div>
@@ -1571,10 +1323,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Amy and Laurie Reunite Abroad</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="37" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-36"><span>Previous</span>Chapter 36</a><a class="next" href="#chapter-38"><span>Next</span>Chapter 38</a></nav>
 </section>
-<section class="chapter" id="chapter-38" data-num="38" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-38" data-num="38" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_38.webp"><img class="chapter-image" src="images_cinematic/chapter_38.webp" alt="Domestic Trials of Young Motherhood illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">38</div>
@@ -1583,10 +1334,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Domestic Trials of Young Motherhood</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="38" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-37"><span>Previous</span>Chapter 37</a><a class="next" href="#chapter-39"><span>Next</span>Chapter 39</a></nav>
 </section>
-<section class="chapter" id="chapter-39" data-num="39" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-39" data-num="39" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_39.webp"><img class="chapter-image" src="images_cinematic/chapter_39.webp" alt="Roses, Thorns, and Drifting Hearts illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">39</div>
@@ -1595,10 +1345,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Roses, Thorns, and Drifting Hearts</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="39" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-38"><span>Previous</span>Chapter 38</a><a class="next" href="#chapter-40"><span>Next</span>Chapter 40</a></nav>
 </section>
-<section class="chapter" id="chapter-40" data-num="40" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-40" data-num="40" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_40.webp"><img class="chapter-image" src="images_cinematic/chapter_40.webp" alt="Beth&#x27;s Sacred Farewell illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">40</div>
@@ -1607,10 +1356,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Beth&#x27;s Sacred Farewell</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="40" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-39"><span>Previous</span>Chapter 39</a><a class="next" href="#chapter-41"><span>Next</span>Chapter 41</a></nav>
 </section>
-<section class="chapter" id="chapter-41" data-num="41" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-41" data-num="41" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_41.webp"><img class="chapter-image" src="images_cinematic/chapter_41.webp" alt="Laurie&#x27;s Heart and Ambitions Transform illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">41</div>
@@ -1619,10 +1367,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Laurie&#x27;s Heart and Ambitions Transform</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="41" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-40"><span>Previous</span>Chapter 40</a><a class="next" href="#chapter-42"><span>Next</span>Chapter 42</a></nav>
 </section>
-<section class="chapter" id="chapter-42" data-num="42" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-42" data-num="42" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_42.webp"><img class="chapter-image" src="images_cinematic/chapter_42.webp" alt="Grief&#x27;s Slow Path to Healing illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">42</div>
@@ -1631,10 +1378,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Grief&#x27;s Slow Path to Healing</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="42" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-41"><span>Previous</span>Chapter 41</a><a class="next" href="#chapter-43"><span>Next</span>Chapter 43</a></nav>
 </section>
-<section class="chapter" id="chapter-43" data-num="43" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-43" data-num="43" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_43.webp"><img class="chapter-image" src="images_cinematic/chapter_43.webp" alt="Laurie&#x27;s Return and Joyful Revelation illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">43</div>
@@ -1643,10 +1389,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Laurie&#x27;s Return and Joyful Revelation</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="43" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-42"><span>Previous</span>Chapter 42</a><a class="next" href="#chapter-44"><span>Next</span>Chapter 44</a></nav>
 </section>
-<section class="chapter" id="chapter-44" data-num="44" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-44" data-num="44" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_44.webp"><img class="chapter-image" src="images_cinematic/chapter_44.webp" alt="Newlyweds Plan Their Future Together illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">44</div>
@@ -1655,10 +1400,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Newlyweds Plan Their Future Together</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="44" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-43"><span>Previous</span>Chapter 43</a><a class="next" href="#chapter-45"><span>Next</span>Chapter 45</a></nav>
 </section>
-<section class="chapter" id="chapter-45" data-num="45" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-45" data-num="45" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_45.webp"><img class="chapter-image" src="images_cinematic/chapter_45.webp" alt="Twins Learning Life and Love illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">45</div>
@@ -1667,10 +1411,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Twins Learning Life and Love</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="45" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-44"><span>Previous</span>Chapter 44</a><a class="next" href="#chapter-46"><span>Next</span>Chapter 46</a></nav>
 </section>
-<section class="chapter" id="chapter-46" data-num="46" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-46" data-num="46" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_46.webp"><img class="chapter-image" src="images_cinematic/chapter_46.webp" alt="Under the Umbrella at Last illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">46</div>
@@ -1679,10 +1422,9 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">Under the Umbrella at Last</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="46" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-45"><span>Previous</span>Chapter 45</a><a class="next" href="#chapter-47"><span>Next</span>Chapter 47</a></nav>
 </section>
-<section class="chapter" id="chapter-47" data-num="47" data-free="false" data-locked="1">
+<section class="chapter" id="chapter-47" data-num="47" data-free="false">
     <figure class="chapter-figure" data-full="images_cinematic/chapter_47.webp"><img class="chapter-image" src="images_cinematic/chapter_47.webp" alt="A School for Little Lads illustration" loading="lazy"></figure>
     <header class="chapter-heading">
         <div class="chapter-bignum" aria-hidden="true">47</div>
@@ -1691,7 +1433,6 @@ html[data-mode="astro-nomad"] .signin-msg.show { color: var(--anom-coral); }
             <h2 class="chapter-title">A School for Little Lads</h2>
         </div>
     </header>
-    <div class="chapter-summary chapter-locked" data-locked="1" data-slug="little_women" data-n="47" data-audience="adult"><p class="chapter-locked-hint">Subscribe to read this chapter.</p></div>
     <nav class="chapter-jump"><a class="prev" href="#chapter-46"><span>Previous</span>Chapter 46</a><span></span></nav>
 </section>
 <img class="back-cover" src="images_cinematic/back_cover.webp" alt="Back cover">
@@ -1855,280 +1596,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<script>
-(function(){
-    try {
-        var q = new URLSearchParams(location.search);
-        if (q.get('paywall') === '1') document.body.setAttribute('data-paywall', 'show');
-    } catch (e) {}
-})();
-</script>
 
-<div id="signin-modal" class="signin-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="signin-backdrop" data-action="signin-close"></div>
-    <div class="signin-card" role="document">
-        <button class="signin-close" data-action="signin-close" aria-label="Close">×</button>
-        <h2 class="signin-title">Welcome in.</h2>
-        <p class="signin-sub">We'll email you a magic link — no password needed.</p>
-        <form id="signin-form" autocomplete="on">
-            <label class="signin-label" for="signin-email">Email</label>
-            <input id="signin-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-            <button type="submit" class="signin-cta">Send me a link</button>
-        </form>
-        <p class="signin-msg" role="status" aria-live="polite"></p>
-    </div>
-</div>
-
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-const SB_URL = 'https://pwaprvmsmcvwzxqhjhpm.supabase.co';
-const SB_ANON = 'sb_publishable_LwE5Ct1OZX-Stvw-K8Y7LA_gFVdnroG';
-const API = 'https://api.ai-may-i.com';
-
-const supabase = createClient(SB_URL, SB_ANON, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
-});
-
-async function apiMe(token) {
-    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
-    try {
-        const r = await fetch(API + '/me', { headers });
-        if (!r.ok) return null;
-        return await r.json();
-    } catch (e) { return null; }
-}
-
-async function syncState() {
-    const { data: { session } } = await supabase.auth.getSession();
-    const body = document.body;
-
-    if (!session) {
-        body.setAttribute('data-auth', 'out');
-        body.setAttribute('data-entitled', '0');
-        updateTopbar(null);
-        updatePaywall(false);
-        return;
-    }
-
-    body.setAttribute('data-auth', 'in');
-    const me = await apiMe(session.access_token);
-    const entitled = !!(me && me.entitled);
-    body.setAttribute('data-entitled', entitled ? '1' : '0');
-    updateTopbar(me || { authenticated: true, user: { email: session.user.email } }, entitled);
-    updatePaywall(entitled);
-    if (entitled) unlockChapters(session.access_token);
-}
-
-const _loadedChapters = new Set();
-
-async function unlockChapters(token) {
-    const locked = document.querySelectorAll('[data-locked="1"]');
-    for (const el of locked) {
-        const slug = el.dataset.slug;
-        const n = el.dataset.n;
-        const audience = el.dataset.audience || 'adult';
-        const k = audience + '/' + slug + '/' + n;
-        if (_loadedChapters.has(k)) continue;
-        _loadedChapters.add(k);
-        el.setAttribute('data-loading', '1');
-        try {
-            const r = await fetch(API + '/classics/chapter/' + audience + '/' + slug + '/' + n, {
-                headers: { 'Authorization': 'Bearer ' + token }
-            });
-            if (!r.ok) throw new Error('gate ' + r.status);
-            const { url } = await r.json();
-            const cr = await fetch(url);
-            if (!cr.ok) throw new Error('fetch ' + cr.status);
-            const data = await cr.json();
-            el.innerHTML = data.body_html || '';
-            el.classList.remove('chapter-locked');
-            el.removeAttribute('data-locked');
-            el.removeAttribute('data-loading');
-        } catch (e) {
-            el.removeAttribute('data-loading');
-            const hint = el.querySelector('.chapter-locked-hint');
-            if (hint) hint.textContent = 'Could not load chapter. Refresh to retry.';
-        }
-    }
-}
-
-function updatePaywall(entitled) {
-    const body = document.body;
-    const hasLocked = !!document.querySelector('.chapter[data-free="false"]');
-    if (entitled || !hasLocked) {
-        if (body.getAttribute('data-paywall') === 'show') body.removeAttribute('data-paywall');
-    } else {
-        body.setAttribute('data-paywall', 'show');
-    }
-}
-
-function updateTopbar(me, entitled) {
-    const slot = document.querySelector('.topbar-auth-slot');
-    if (!slot) return;
-    if (me && me.authenticated) {
-        const name = (me.user && me.user.email) || 'Account';
-        const billing = entitled
-            ? '<button type="button" class="auth-menu-item" data-action="portal">Manage billing</button>'
-            : '';
-        slot.innerHTML =
-            '<div class="auth-menu" data-open="0">' +
-                '<button class="auth-btn" data-action="account-toggle" aria-haspopup="true" aria-expanded="false" title="Account">' + name + '</button>' +
-                '<div class="auth-menu-pop" role="menu">' +
-                    billing +
-                    '<button type="button" class="auth-menu-item" data-action="signout">Sign out</button>' +
-                '</div>' +
-            '</div>';
-    } else {
-        slot.innerHTML = '<button class="auth-btn" data-action="signin">Sign in</button>';
-    }
-}
-
-function closeAuthMenu() {
-    const m = document.querySelector('.auth-menu');
-    if (!m) return;
-    m.setAttribute('data-open', '0');
-    const btn = m.querySelector('[data-action="account-toggle"]');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-}
-
-async function openBillingPortal() {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) return;
-    try {
-        const r = await fetch(API + '/stripe/portal', {
-            method: 'POST',
-            headers: { 'Authorization': 'Bearer ' + session.access_token }
-        });
-        if (!r.ok) { alert('Could not open billing portal.'); return; }
-        const data = await r.json();
-        location.href = data.url;
-    } catch (e) {
-        alert('Billing portal error: ' + e.message);
-    }
-}
-
-function openSignIn() {
-    const m = document.getElementById('signin-modal');
-    if (!m) return;
-    m.classList.add('open');
-    m.setAttribute('aria-hidden', 'false');
-    const input = document.getElementById('signin-email');
-    if (input) setTimeout(() => input.focus(), 50);
-}
-function closeSignIn() {
-    const m = document.getElementById('signin-modal');
-    if (!m) return;
-    m.classList.remove('open');
-    m.setAttribute('aria-hidden', 'true');
-    const msg = m.querySelector('.signin-msg');
-    if (msg) msg.classList.remove('show');
-    const f = document.getElementById('signin-form');
-    if (f) f.reset();
-}
-
-document.addEventListener('click', async (e) => {
-    const el = e.target.closest && e.target.closest('[data-action]');
-    if (!el) return;
-    const action = el.dataset.action;
-
-    if (action === 'signin') { e.preventDefault(); openSignIn(); }
-    else if (action === 'signin-close') { closeSignIn(); }
-    else if (action === 'subscribe') {
-        e.preventDefault();
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) { openSignIn(); return; }
-        await startCheckout(session.access_token, 'monthly');
-    }
-    else if (action === 'account-toggle') {
-        e.preventDefault();
-        e.stopPropagation();
-        const menu = el.closest('.auth-menu');
-        if (!menu) return;
-        const open = menu.getAttribute('data-open') === '1';
-        menu.setAttribute('data-open', open ? '0' : '1');
-        el.setAttribute('aria-expanded', open ? 'false' : 'true');
-    }
-    else if (action === 'portal') {
-        e.preventDefault();
-        closeAuthMenu();
-        await openBillingPortal();
-    }
-    else if (action === 'signout') {
-        e.preventDefault();
-        closeAuthMenu();
-        await supabase.auth.signOut();
-        location.reload();
-    }
-});
-
-document.addEventListener('click', (e) => {
-    const menu = document.querySelector('.auth-menu');
-    if (!menu || menu.getAttribute('data-open') !== '1') return;
-    if (!menu.contains(e.target)) closeAuthMenu();
-});
-
-const form = document.getElementById('signin-form');
-if (form) {
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = form.email.value.trim();
-        const btn = form.querySelector('.signin-cta');
-        const msg = document.querySelector('.signin-msg');
-        if (!email) return;
-        btn.disabled = true;
-        btn.textContent = 'Sending…';
-        const base = location.pathname.startsWith('/classics/') ? '/classics/' : '/';
-        try { localStorage.setItem('post_auth_return', location.pathname + location.search); } catch (e) {}
-        const { error } = await supabase.auth.signInWithOtp({
-            email,
-            options: { emailRedirectTo: location.origin + base + 'auth/callback.html' }
-        });
-        btn.disabled = false;
-        btn.textContent = 'Send me a link';
-        if (error) {
-            msg.textContent = 'Could not send link. Try again?';
-        } else {
-            msg.textContent = 'Check your inbox for a magic link.';
-            form.reset();
-        }
-        msg.classList.add('show');
-    });
-}
-
-async function startCheckout(token, plan) {
-    try {
-        const r = await fetch(API + '/stripe/checkout', {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + token,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ plan })
-        });
-        if (!r.ok) {
-            const err = await r.text();
-            alert('Checkout failed: ' + err);
-            return;
-        }
-        const data = await r.json();
-        location.href = data.url;
-    } catch (e) {
-        alert('Checkout error: ' + e.message);
-    }
-}
-
-let _syncing = false;
-async function safeSyncState() {
-    if (_syncing) return;
-    _syncing = true;
-    try { await syncState(); } finally { _syncing = false; }
-}
-supabase.auth.onAuthStateChange(() => { safeSyncState(); });
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSignIn();
-});
-</script>
 </body>
 </html>
