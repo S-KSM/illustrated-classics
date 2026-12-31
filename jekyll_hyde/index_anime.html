@@ -389,6 +389,14 @@ html[data-mode="maximal"] .book-author { color: var(--accent); }
 }
 .toc-btn:hover { transform: scale(1.05); }
 .toc-btn svg { width: 18px; height: 18px; }
+/* .toc-btn is fixed over the top bar, so the bar keeps its corner clear:
+   14px inset + 42px button + 12px gap. */
+.topbar { padding-left: 68px; }
+@media (max-width: 600px) {
+    /* No room beside the button on a phone: the site name goes under it. */
+    .topbar { padding-left: 14px; padding-right: 14px; }
+    .topbar-brand { padding-top: 46px; line-height: 1.3; }
+}
 .toc-drawer {
     position: fixed;
     top: 0;

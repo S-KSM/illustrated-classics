@@ -134,6 +134,13 @@ body::before {
         inset 0 0 80px rgba(110, 76, 31, 0.12);
     padding: 60px clamp(28px, 4vw, 72px) 76px;
 }
+@media (max-width: 600px) {
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
 @media (max-width: 700px) {
     .manuscript {
         box-shadow:

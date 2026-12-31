@@ -190,7 +190,21 @@ body {
 }
 .audience-swap:hover { background: var(--card); color: var(--text); }
 @media (max-width: 600px) {
-    .mode-toggle button, .style-toggle button {
+    /* The switches need up to 275px, too wide to share a phone row with the site name. */
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    .topbar-brand { line-height: 1.3; }
+    .topbar-toggles {
+        gap: 8px;
+        justify-content: flex-start;
+    }
+    .mode-toggle button, .style-toggle button,
+    .audience-toggle .audience-current, .audience-toggle .audience-swap {
         padding: 5px 10px;
         font-size: 0.7rem;
     }
